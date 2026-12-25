@@ -49,6 +49,8 @@ import {
   openReceiptPdfForPrint,
   downloadReceiptPdf
 } from '../utils/invoicePdfActions'
+import { generateUUID } from '../utils/uuid.js'
+import { copyText } from '../utils/clipboard.js'
 
 const CustomerLedgerPage = () => {
   const { user } = useAuth()
@@ -1042,7 +1044,7 @@ const CustomerLedgerPage = () => {
     try {
       
       // Generate idempotency key for duplicate prevention
-      const idempotencyKey = crypto.randomUUID()
+      const idempotencyKey = generateUUID()
       
       // CRITICAL: Validate amount first with strict checks
       const amount = parseFloat(data.amount)
@@ -1267,7 +1269,7 @@ const CustomerLedgerPage = () => {
         toast.success('Opening WhatsApp...')
       } else {
         // Copy to clipboard if no phone
-        navigator.clipboard.writeText(message)
+        copyText(message)
         toast.success('Statement copied to clipboard!')
       }
     } catch (error) {

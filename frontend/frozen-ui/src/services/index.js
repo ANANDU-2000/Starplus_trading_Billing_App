@@ -1,4 +1,5 @@
 import api from './api'
+import { generateUUID } from '../utils/uuid.js'
 
 export const authAPI = {
   login: async (credentials) => {
@@ -382,7 +383,7 @@ export const paymentsAPI = {
   createPayment: async (payment, idempotencyKey = null) => {
     const headers = {}
     // Generate idempotency key if not provided (for duplicate prevention)
-    const key = idempotencyKey || crypto.randomUUID()
+    const key = idempotencyKey || generateUUID()
     headers['Idempotency-Key'] = key
     
     try {

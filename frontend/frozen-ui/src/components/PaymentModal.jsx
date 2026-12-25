@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { X, Wallet, DollarSign, Calendar, FileText } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { paymentsAPI, salesAPI } from '../services'
+import { generateUUID } from '../utils/uuid.js'
 
 const PaymentModal = ({ isOpen, onClose, invoiceId, customerId, onPaymentSuccess }) => {
   const [loading, setLoading] = useState(false)
@@ -80,7 +81,7 @@ const PaymentModal = ({ isOpen, onClose, invoiceId, customerId, onPaymentSuccess
     setLoading(true)
     try {
       // Generate idempotency key for duplicate prevention
-      const idempotencyKey = crypto.randomUUID()
+      const idempotencyKey = generateUUID()
       
       const paymentData = {
         saleId: invoiceId || null,
